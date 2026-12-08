@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest Gmail Harvester",
+  "version": "0.2.0",
+  "description": "Lightweight Pinterest pin extraction from Gmail, with one-email and bulk-search harvesting.",
+  "permissions": ["downloads", "storage", "activeTab"],
+  "host_permissions": [
+    "https://i.pinimg.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Pinterest Gmail Harvester"
+  }
+}
